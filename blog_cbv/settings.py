@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     # apps
     "apps.blog.apps.BlogConfig",
     "mptt",
+    "django_mptt_admin",
 ]
 
 MIDDLEWARE = [
