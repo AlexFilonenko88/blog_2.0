@@ -1,3 +1,16 @@
 from django.contrib import admin
+from mptt.admin import DraggableMPTTAdmin
 
-# Register your models here.
+from .models import Category, Post
+
+
+@admin.register(Category)
+class CategoryAdmin(DraggableMPTTAdmin):
+    """
+    Админ-панель модели категорий
+    """
+
+    prepopulated_fields = {"slug": ("title",)}
+
+
+admin.site.register(Post)
