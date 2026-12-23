@@ -1,8 +1,11 @@
+from django.contrib.auth.hashers import verify_password
 from django.contrib.auth.models import User
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.urls import reverse
 from mptt.models import MPTTModel, TreeForeignKey
+
+from apps.services.utils import unique_slugify
 
 
 class Post(models.Model):
@@ -58,6 +61,7 @@ class Post(models.Model):
         blank=True,
     )
     fixed = models.BooleanField(verbose_name="Прикреплено", default=False)
+    slug = models.SlugField(verify_name="URL", max_length=255, blank=True)
 
     class Meta:
         db_table = "blog_post"
@@ -74,6 +78,13 @@ class Post(models.Model):
         Получаем прямую ссылку на статью
         """
         return reverse("post_detail", kwargs={"slug": self.slug})
+
+    def save(self, *args, **kwargs):
+        """
+        При сохранении генерируем слаг и проверяем на уникальность
+        """
+        self.slug = unique_slugify(self, self.title, self.slug)
+        super().save(*args, ***kwargs)
 
 
 class Category(MPTTModel):
