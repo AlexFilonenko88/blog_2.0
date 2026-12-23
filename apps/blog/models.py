@@ -61,7 +61,7 @@ class Post(models.Model):
         blank=True,
     )
     fixed = models.BooleanField(verbose_name="Прикреплено", default=False)
-    slug = models.SlugField(verify_name="URL", max_length=255, blank=True)
+    slug = models.SlugField(verbose_name="URL", max_length=255, blank=True)
 
     class Meta:
         db_table = "blog_post"
@@ -84,7 +84,7 @@ class Post(models.Model):
         При сохранении генерируем слаг и проверяем на уникальность
         """
         self.slug = unique_slugify(self, self.title, self.slug)
-        super().save(*args, ***kwargs)
+        super().save(*args, **kwargs)
 
 
 class Category(MPTTModel):
