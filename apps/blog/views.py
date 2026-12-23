@@ -1,15 +1,21 @@
-from django.views.generic import ListView
+from django.views.generic import DetailView, ListView
 
 from .models import Post
 
 
 class PostListView(ListView):
     model = Post
-    template_name = "blog/post_list.htmnl"
+    template_name = "blog/post_list.html"
     context_object_name = "posts"
+
+
+class PostDetailView(DetailView):
+    model = Post
+    template_name = "blog/post_detail.html"
+    conbtext_object_name = "post"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["titile"] = "Главная страница"
+        context["title"] = self.object.title
 
         return context
