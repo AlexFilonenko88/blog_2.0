@@ -71,12 +71,16 @@ class Post(models.Model):
         verbose_name_plural = "Статьи"
 
     def __str__(self):
+        """
+        Возвращение заголовка статьи
+        """
         return self.title
 
     def get_absolute_url(self):
         """
         Получаем прямую ссылку на статью
         """
+        # return reverse("post_by_category", kwargs={"slug": self.slug})
         return reverse("post_detail", kwargs={"slug": self.slug})
 
     def save(self, *args, **kwargs):
