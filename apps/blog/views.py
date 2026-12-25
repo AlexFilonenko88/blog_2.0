@@ -1,3 +1,5 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import get_object_or_404
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
@@ -58,7 +60,7 @@ class PostFromCategory(ListView):
         return context
 
 
-class PostCreateView(CreateView):
+class PostCreateView(LoginRequiredMixin, CreateView):
     """
     Представление: создание материалов на сайте
     """
@@ -79,7 +81,7 @@ class PostCreateView(CreateView):
         return super().form_valid(form)
 
 
-class PostUpdateView(UpdateView):
+class PostUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     """
     Представление: обновления материала на сайте
     """
@@ -88,6 +90,8 @@ class PostUpdateView(UpdateView):
     template_name = "blog/post_update.html"
     context_object_name = "post"
     form_class = PostUpdateForm
+    login_url = "home"
+    success_message = "Запись была успешно обновлена!"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -96,5 +100,5 @@ class PostUpdateView(UpdateView):
         return context
 
     def form_valid(self, form):
-        # form.instance.updater = self.request.user
+        form.instance.updater = self.request.user
         return super().form_valid(form)
