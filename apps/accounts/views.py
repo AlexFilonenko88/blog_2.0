@@ -1,4 +1,4 @@
-from django.contrib.auth.views import LoginView
+from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db import transaction
 from django.urls import reverse_lazy
@@ -98,3 +98,11 @@ class UserLoginView(SuccessMessageMixin, LoginView):
         context["title"] = "Авторизация на сайте"
 
         return context
+
+
+class UserLogoutView(LogoutView):
+    """
+    Выход с сайта
+    """
+
+    next_page = "home"
