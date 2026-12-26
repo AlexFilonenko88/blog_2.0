@@ -2,6 +2,7 @@ from django.urls import path
 
 from .views import (
     CommentCreateView,
+    PostByTagListView,
     PostCreateView,
     PostDetailView,
     PostFromCategory,
@@ -19,5 +20,6 @@ urlpatterns = [
         CommentCreateView.as_view(),
         name="comment_create_view",
     ),
+    path("post/tags/<slug:tag>/", PostByTagListView.as_view(), name="post_by_tags"),
     path("category/<slug:slug>/", PostFromCategory.as_view(), name="post_by_category"),
 ]
