@@ -43,11 +43,13 @@ INSTALLED_APPS = [
     "debug_toolbar",
     "apps.accounts",
     "taggit",
+    "django_recaptcha",
     # apps
     "apps.blog.apps.BlogConfig",
     "mptt",
     "django_mptt_admin",
 ]
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -140,3 +142,7 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+
+RECAPTCHA_PUBLIC_KEY = "6LdXmFEuAAAAAKGBTGEI2-yPo60yrtvVicLbFgYg"
+RECAPTCHA_PRIVATE_KEY = "6LdXmFEuAAAAAH4oIBR4nzKctIwMgI46sA7k_ACY"

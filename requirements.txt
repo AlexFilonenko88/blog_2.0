@@ -4,6 +4,7 @@ django-debug-toolbar==9.0.0
 django-js-asset==5.0.0
 django-mptt==0.24.0
 django-mptt-admin==3.1.2
+django-recaptcha==4.1.0
 django-taggit==7.0.0
 pillow==13.0.0
 pytils==0.4.4
