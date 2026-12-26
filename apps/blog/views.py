@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.utils.formats import date_format
 from django.utils.timezone import localtime
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from taggit.models import Tag
 
 from ..services.mixins import AuthorRequiredMixin
 from .forms import CommentCreateForm, PostCreateForm, PostUpdateForm
@@ -153,3 +154,23 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
             {"error": "Необходимо авторизоваться для добавления комментариев"},
             status=400,
         )
+
+
+class PostByTagListView(ListView):
+    model = Post
+    template_name = "blog/post_list.html"
+    context_object_name = "posts"
+    paginate_by = 10
+    tag = None
+
+    def get_queryset(self):
+        self.tag = Tag.objects.get(slug=self.kwargs["tag"])
+        queryset = Post.objects.filter(tags__slug=self.tag.slug)
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = f"Статьи по тегу: {self.tag.name}"
+
+        return context

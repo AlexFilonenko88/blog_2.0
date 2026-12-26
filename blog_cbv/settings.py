@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "debug_toolbar",
     "apps.accounts",
+    "taggit",
     # apps
     "apps.blog.apps.BlogConfig",
     "mptt",
