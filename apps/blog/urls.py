@@ -8,6 +8,7 @@ from .views import (
     PostFromCategory,
     PostListView,
     PostUpdateView,
+    RatingCreateView,
 )
 
 urlpatterns = [
@@ -22,4 +23,5 @@ urlpatterns = [
     ),
     path("post/tags/<slug:tag>/", PostByTagListView.as_view(), name="post_by_tags"),
     path("category/<slug:slug>/", PostFromCategory.as_view(), name="post_by_category"),
+    path("rating/", RatingCreateView.as_view(), name="rating"),
 ]
