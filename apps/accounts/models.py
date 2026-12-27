@@ -1,4 +1,5 @@
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.urls import reverse
@@ -18,6 +19,7 @@ class Profile(models.Model):
     )
     bio = models.TextField(max_length=500, blank=True, verbose_name="Информация о себе")
     birth_date = models.DateField(null=True, blank=True, verbose_name="Дата рождения")
+    last_seen = models.DateTimeField(null=True, blank=True, verbose_name="Был в сети")
 
     class Meta:
         """
@@ -50,3 +52,9 @@ class Profile(models.Model):
         """
 
         return reverse("profile_detail", kwargs={"slug": self.slug})
+
+    def is_online(self):
+        cache_key = f"last-seen-{self.user.id}"
+        last_seen = cache.get(cache_key)
+
+        return True if last_seen else False
