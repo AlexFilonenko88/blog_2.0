@@ -117,6 +117,9 @@ class Post(models.Model):
         self.slug = unique_slugify(self, self.title, self.slug)
         super().save(*args, **kwargs)
 
+    def get_sum_rating(self):
+        return self.ratings.aggregate(total=models.Sum("value", default=0))["total"]
+
 
 class Category(MPTTModel):
     """
