@@ -62,6 +62,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "debug_toolbar.middleware.DebugToolbarMiddleware",
+    "apps.accounts.middleware.ActiveUserMiddleware",
 ]
 
 ROOT_URLCONF = "blog_cbv.urls"
@@ -156,3 +157,10 @@ MAILERS = {
 
 RECAPTCHA_PUBLIC_KEY = "6LdXmFEuAAAAAKGBTGEI2-yPo60yrtvVicLbFgYg"
 RECAPTCHA_PRIVATE_KEY = "6LdXmFEuAAAAAH4oIBR4nzKctIwMgI46sA7k_ACY"
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": BASE_DIR / "cache",
+    }
+}
