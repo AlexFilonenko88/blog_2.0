@@ -23,6 +23,10 @@ from django.urls import include, path
 
 from apps.blog.feeds import LatestPostFeed
 
+handler403 = "apps.blog.views.tr_handler403"
+handler404 = "apps.blog.views.tr_handler404"
+handler500 = "apps.blog.views.tr_handler500"
+
 urlpatterns = [
     path("ckeditor/", include("ckeditor_uploader.urls")),
     path("admin/", admin.site.urls),
@@ -33,4 +37,4 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns += debug_toolbar_urls()
+    urlpatterns += [path("__debug__/", include("debug_toolbar.urls"))]
